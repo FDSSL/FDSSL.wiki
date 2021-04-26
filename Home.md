@@ -14,7 +14,9 @@ Overall, the flow should look something like this.
 ```
 program := shader shader    -- simple Vertex -> Fragment program
 
-shader := [Func] expr       -- a shader contains it's functions (decl & def) and it's primary expr (corresponding to main)
+env := [func]
+
+shader := env expr       -- a shader contains it's functions (decl & def) and it's primary expr (corresponding to main)
 
 name := String
 
@@ -25,7 +27,7 @@ type     := baseType | baseType[int] | Vec n baseType | Mat n baseType    -- 2 <
 
 typeDecl := name [name : type]  -- may or may not include this...
 
-funcDecl  := name signature expr
+func := name signature expr
 signature := type | type -> signature
 
 expr := bool | 
@@ -33,6 +35,7 @@ int |
 uint | 
 float | 
 double | 
+name |                      -- name of let bound name, function name, etc.
 (expr,...,expr) |           -- N-ary vector (tuple) or mat | 2 <= N <= 4
 expr binop expr |           -- infix app
 let name : type = expr \n expr |   -- let binding
@@ -44,11 +47,15 @@ for (int) do (expr)         -- produces a value from evaluating expr 'int' times
 [expr]                      -- lists, which correspond to arrays
 ```
 
+### Also, some built in functionality...
+- `(.)` as function composition. I believe we can implement this by combining the exprs of both functions in the proper order, and adding a let to represent the params
+- `(.) as shader composition. `shaderA . shaderB` produces a new shader C, where `C = exprA . exprB`, but the environments are passed along, (TODO, not done yet, needs work, can use semantic domain to help reason about this part)
+
 ## Abstract Syntax & Parser
 TODO...
 
 ## Type Checker & UV checker
-- UV checking is going to be limited to what's defined within the pipeline, so it'll be a partial UV checke.
+- UV checking is going to be limited to what's defined within the pipeline, so it'll be a partial UV checker.
 
 ## Pretty printer
 - from the AST, produce the corresponding GLSL program in concrete syntax.
