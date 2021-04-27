@@ -33,11 +33,7 @@ typeDecl := name [name : type]  -- may or may not include this...
 func := name signature expr
 signature := type | type -> signature
 
-expr := bool | 
-int | 
-uint | 
-float | 
-double | 
+expr := type | 
 name |                      -- name of let bound name, function name, etc.
 (expr,...,expr) |           -- N-ary vector (tuple) or mat | 2 <= N <= 4
 expr binop expr |           -- infix app
