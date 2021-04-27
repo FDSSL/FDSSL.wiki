@@ -23,7 +23,7 @@ name := String
 binop := + | - | * | / | == | != | >= | <= | < | >
 
 baseType := Bool | Int | UInt | Float | Double
-type     := baseType | baseType[int] | Vec n baseType | Mat n baseType    -- 2 <= n <= 4
+type     := baseType | baseType[int] | Vec n baseType | Mat n m baseType    -- 2 <= n <= 4
 
 typeDecl := name [name : type]  -- may or may not include this...
 
