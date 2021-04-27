@@ -20,13 +20,18 @@ shader := env expr       -- a shader contains it's functions (decl & def) and it
 
 name := String
 
-binop := + | - | * | / | == | != | >= | <= | < | >
+cmpop := == | != | <= | >= | < | >
+bitop :=  & | \|  | ^
+logiop := And | Or
+arithop := + | - | * | /
+binop := arithop | cmpop | logiop | bitop
+unop := FlipBits | Not
 
 vdim := 2 | 3 | 4
 floatType := Float | Double
 discreteType := Bool | Int | UInt
 baseType := floatType | discreteType
-type     := baseType | baseType[int] | Vec vdim baseType | Mat vdim vdim floatType    -- 2 <= n <= 4
+type     := baseType | baseType[int] | Vec vdim baseType | Mat vdim vdim floatType
 
 typeDecl := name [name : type]  -- may or may not include this...
 
@@ -39,9 +44,10 @@ expr := lit |
 name |                      -- name of let bound name, function name, etc.
 (expr,...,expr) |           -- N-ary vector (tuple) or mat | 2 <= N <= 4
 expr binop expr |           -- infix app
+unop expr |                 -- Unary operator application
 let name : type = expr \n expr |   -- let binding
 name(expr,...,expr)         -- prefix app
-name[int]                   -- structure access
+name[(name | int)]                   -- structure access
 //...\n                     -- single-line comment
 /*...*/                     -- block comment
 for (int) do (expr)         -- produces a value from evaluating expr 'int' times, e.x. let x = 1+x \n let x = 1+x \n ... let x = 1+x \n x
