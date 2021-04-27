@@ -22,10 +22,11 @@ name := String
 
 binop := + | - | * | / | == | != | >= | <= | < | >
 
+vdim := 2 | 3 | 4
 floatType := Float | Double
 discreteType := Bool | Int | UInt
 baseType := floatType | discreteType
-type     := baseType | baseType[int] | Vec n baseType | Mat n m floatType    -- 2 <= n <= 4
+type     := baseType | baseType[int] | Vec vdim baseType | Mat vdim vdim floatType    -- 2 <= n <= 4
 
 typeDecl := name [name : type]  -- may or may not include this...
 
