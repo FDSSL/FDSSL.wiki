@@ -12,11 +12,14 @@ Overall, the flow should look something like this.
 ## Concrete Syntax / Grammar
 
 ```
-program := shader shader    -- simple Vertex -> Fragment program
+program := env [shader]    -- global environment + shaders
 
 env := [func]
 
-shader := env expr       -- a shader contains it's functions (decl & def) and it's primary expr (corresponding to main)
+unitName   := String                -- Fragment, Vertex... This won't be defined by the user.
+shaderEnvs := [(unitName, env)]     -- This will be written in the language, but won't be written by the user
+
+shader := unitName name expr       -- a shader contains it's functions (decl & def) and it's primary expr (corresponding to main)
 
 name := String
 
@@ -24,7 +27,8 @@ cmpop := == | != | <= | >= | < | >
 bitop :=  & | \|  | ^
 logiop := And | Or
 arithop := + | - | * | /
-binop := arithop | cmpop | logiop | bitop
+shaderComp := .
+binop := arithop | cmpop | logiop | bitop | shaderComp
 unop := FlipBits | Not
 
 vdim := 2 | 3 | 4
@@ -40,7 +44,7 @@ signature := type | type -> signature
 
 lit := int | bool | float | double   -- Literal value
 
-expr := lit | 
+expr := lit |
 name |                      -- name of let bound name, function name, etc.
 (expr,...,expr) |           -- N-ary vector (tuple) or mat | 2 <= N <= 4
 expr binop expr |           -- infix app
