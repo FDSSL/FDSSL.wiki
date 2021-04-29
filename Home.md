@@ -47,14 +47,15 @@ lit := int | bool | float | double   -- Literal value
 expr := lit |
 name |                      -- name of let bound name, function name, etc.
 (expr,...,expr) |           -- N-ary vector (tuple) or mat | 2 <= N <= 4
-expr binop expr |           -- infix app
 unop expr |                 -- Unary operator application
 let name : type = expr \n expr |   -- let binding
 name(expr,...,expr)         -- prefix app
-name[(name | int)]                   -- structure access
+expr binop expr             -- infix app
+name[(name | int)]          -- structure access
 //...\n                     -- single-line comment
 /*...*/                     -- block comment
-for (int) do (expr)         -- produces a value from evaluating expr 'int' times, e.x. let x = 1+x \n let x = 1+x \n ... let x = 1+x \n x
+if expr then expr else expr -- branching
+for (int) do (?:|name|) (expr)         -- produces a value from evaluating expr 'int' times, e.x. let x = 1+x \n let x = 1+x \n ... let x = 1+x \n x (optional index name can be given after do
 [expr]                      -- lists, which correspond to arrays
 ```
 
